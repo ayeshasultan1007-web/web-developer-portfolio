@@ -1,0 +1,378 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A web development portfolio project managed by the admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Project display title"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "URL-safe lowercase slug"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320,
+          "description": "Concise card summary"
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 6000,
+          "description": "Detailed project overview for the details modal"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Web development category (e.g., Portfolio Website, Web Application, E-Commerce Website)"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Primary thumbnail image URL or empty string before upload"
+        },
+        "thumbnailPath": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Firebase Storage path for cleanup on replace/delete"
+        },
+        "galleryImages": {
+          "type": "array",
+          "description": "Array of up to 8 gallery image objects ({ url, path })"
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Array of up to 15 technology names"
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Optional live demo URL"
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Optional GitHub repository URL"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the project is highlighted as featured"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "In Progress", "Live", "Draft"],
+          "description": "Current project visibility/completion status"
+        },
+        "projectDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Display date or month/year string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "shortDescription",
+        "fullDescription",
+        "category",
+        "thumbnailUrl",
+        "thumbnailPath",
+        "galleryImages",
+        "technologies",
+        "liveUrl",
+        "githubUrl",
+        "featured",
+        "status",
+        "projectDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "A web development skill item displayed on the portfolio.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Skill display name"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Category heading (e.g., Frontend Development, Backend Development, Database, Tools)"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Icon key mapped to a Lucide icon"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Sort position within skills list"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["name", "category", "icon", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor inquiry submitted via the public contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Sender full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Sender email address"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180,
+          "description": "Message subject"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000,
+          "description": "Message body"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Read status managed by admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of submission"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "isRead", "createdAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Public developer profile and About Me information.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "professionalTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "heroIntroduction": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "aboutDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "profileImage": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "profileImagePath": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "resumeUrl": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "professionalTitle",
+        "heroIntroduction",
+        "aboutDescription",
+        "profileImage",
+        "profileImagePath",
+        "contactEmail",
+        "githubUrl",
+        "linkedinUrl",
+        "resumeUrl",
+        "updatedAt"
+      ]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Configurable public portfolio branding and metadata settings.",
+      "type": "object",
+      "properties": {
+        "websiteName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "heroTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "heroDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "footerText": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "isInitialized": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "websiteName",
+        "heroTitle",
+        "heroDescription",
+        "footerText",
+        "isInitialized",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed raster image stored in Firestore when Firebase Storage bucket is unavailable.",
+      "type": "object",
+      "properties": {
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 750000
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/webp", "image/jpeg", "image/png"]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dataUrl", "mimeType", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects collection"
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Web development skills collection"
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact messages submitted by visitors"
+    },
+    "/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Developer profile and About Me configuration"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Website branding and footer settings"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized administrator directory"
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Compressed portfolio image assets fallback storage"
+    }
+  }
+}
